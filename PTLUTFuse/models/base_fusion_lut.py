@@ -8,7 +8,6 @@ from torch import nn
 
 
 class BaseFusionLUT(nn.Module):
-    """Query the Base Fusion LUT with ``(Y_t, s_t, r_t)`` coordinates."""
 
     def __init__(
         self,
