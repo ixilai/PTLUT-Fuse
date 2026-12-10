@@ -19,12 +19,6 @@ FeaturePair = Dict[str, torch.Tensor]
 
 
 class PTLUTFuse(nn.Module):
-    """Causal infrared-visible video fusion network from the paper.
-
-    The network uses a persistent state to select the principal fusion rule
-    and confines recent evidence to a trust-gated residual correction.
-    """
-
     def __init__(
         self,
         in_channels: int = 1,
