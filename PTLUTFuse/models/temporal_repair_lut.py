@@ -13,7 +13,6 @@ FeatureMemory = Dict[str, torch.Tensor]
 
 
 class TemporalRepairLUT(nn.Module):
-    """Query the repair LUT with recent difference and state coordinates."""
 
     def __init__(
         self,
