@@ -7,7 +7,6 @@ from torch import nn
 
 
 class CrossModalFeatureExtractor(nn.Module):
-    """Extract one lightweight feature map from each input modality."""
 
     def __init__(self, in_channels: int = 1, feat_dim: int = 16) -> None:
         super().__init__()
