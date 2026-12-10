@@ -8,12 +8,6 @@ from torch import nn
 
 
 class PersistentState(nn.Module):
-    """Recursively consolidate the processed video prefix into ``S_t``.
-
-    The implementation follows
-
-    ``S_t = (1 - beta_t) * warp(S_{t-1}) + beta_t * H_t``.
-    """
 
     def __init__(
         self, feat_dim: int = 16, state_dim: int = 16, hidden_dim: int = 8
