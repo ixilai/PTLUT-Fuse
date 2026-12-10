@@ -7,7 +7,6 @@ from torch import nn
 
 
 class TrustGate(nn.Module):
-    """Predict the bounded repair weight ``alpha_t`` in ``[0.02, 0.75]``."""
 
     def __init__(
         self, feat_dim: int = 16, hidden_dim: int = 8
