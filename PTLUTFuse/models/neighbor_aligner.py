@@ -8,7 +8,6 @@ from torch import nn
 
 
 class NeighborAligner(nn.Module):
-    """Align the previous infrared and visible features to the current frame."""
 
     def __init__(
         self, feat_dim: int = 16, hidden_dim: int = 8
