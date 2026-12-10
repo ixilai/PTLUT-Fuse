@@ -1,0 +1,52 @@
+experiment:
+  name: PTLUTFuse_Full
+  seed: 3047
+  output_dir: experiments/PTLUTFuse_Full
+
+data:
+  infrared_root: data/train/infrared
+  visible_root: data/train/visible
+  num_frames: 7
+  crop_size: 256
+  intervals: [1, 2]
+  horizontal_flip: true
+  rotation: true
+  batch_size: 16
+  num_workers: 0
+  pin_memory: true
+
+model:
+  in_channels: 1
+  out_channels: 1
+  feat_dim: 16
+  state_dim: 16
+  lut_size: 8
+  state_bins: 8
+  ir_bins: 8
+  hidden_dim: 16
+
+objective:
+  fusion:
+    intensity_weight: 11.0
+    consistency_weight: 2.0
+    ssim_ir_weight: 1.2
+    ssim_weight: 1.0
+    infrared_composition: 0.6
+    gradient_weight: 1.0
+  temporal_weight: 0.5
+  state_weight: 0.04
+  temporal_temperature: 0.1
+
+training:
+  total_iterations: 54000
+  optimizer:
+    type: Adam
+    learning_rate: 0.0001
+    weight_decay: 0.0
+  scheduler:
+    milestones: [30000, 60000, 90000]
+    gamma: 0.5
+  gradient_clip: 0.5
+  ema_decay: 0.999
+  log_every: 10
+  save_every: 500
