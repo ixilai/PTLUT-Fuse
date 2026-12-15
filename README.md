@@ -1,6 +1,4 @@
-<h1 align="center">PTLUT-Fuse</h1>
-
-<p align="center"><strong>Persistent State-Conditioned Lookup Dynamics for Efficient Infrared–Visible Video Fusion</strong></p>
+<h1 align="center">PTLUT-Fuse: Persistent State-Conditioned Lookup Dynamics for Efficient Infrared–Visible Video Fusion</h1>
 
 <p align="center"><img src="assets/figures/aaai-accepted.svg" width="238" alt="Accepted at AAAI 2027"></p>
 
