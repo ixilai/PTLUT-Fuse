@@ -10,9 +10,23 @@
   <a href="#citation"><img src="https://img.shields.io/badge/Cite-BibTeX-7656A8?style=flat-square&amp;logo=latex&amp;logoColor=white" alt="BibTeX"></a>
 </p>
 
-<p align="center"><a href="#efficiency-and-temporal-slices">⚡ Efficiency and Temporal Slices</a> &nbsp;·&nbsp; <a href="#video-comparisons">🎬 Comparisons</a> &nbsp;·&nbsp; <a href="#method">◈ Architecture</a> &nbsp;·&nbsp; <a href="weights/PTLUTFuse_54000.pth">↓ Weights</a> &nbsp;·&nbsp; <a href="#quick-start">⌘ Quick start</a></p>
+<p align="center">
+  <strong>224.8 FPS</strong> at 480p &nbsp;·&nbsp;
+  <strong>76.5 FPS</strong> at 720p &nbsp;·&nbsp;
+  <strong>27.5K</strong> parameters<br>
+  <sub>Single NVIDIA A800 &nbsp;·&nbsp; FP32 &nbsp;·&nbsp; Batch size 1 &nbsp;·&nbsp; Model forward pass</sub>
+</p>
 
-PTLUT-Fuse processes one infrared–visible frame pair at a time. A recurrent state selects the base fusion mapping; a second lookup table uses recent changes to correct the current frame. No future frames are needed.
+<p align="center"><em>Remember the past. Fuse the present. No future frames required.</em></p>
+
+<p align="center">
+  <a href="#efficiency-and-temporal-slices">⚡ Efficiency</a> &nbsp; · &nbsp;
+  <a href="#video-comparisons">▶ Comparisons</a> &nbsp; · &nbsp;
+  <a href="#method">◇ Method</a> &nbsp; · &nbsp;
+  <a href="#quick-start">→ Quick Start</a> &nbsp; · &nbsp;
+  <a href="weights/PTLUTFuse_54000.pth">↓ Weights</a> &nbsp; · &nbsp;
+  <a href="#training">⚙ Training</a>
+</p>
 
 ## Efficiency and Temporal Slices
 
@@ -21,7 +35,7 @@ PTLUT-Fuse processes one infrared–visible frame pair at a time. A recurrent st
 <td width="50%" valign="middle"><a href="assets/figures/cart-temporal-slices-accent.png"><img src="assets/figures/cart-temporal-slices-accent.png" width="100%" alt="Infrared and visible reference slices alongside five video fusion methods in a supermarket. All use the same vertical scan as a yellow shopping cart passes. Click for full resolution."></a></td>
 </tr></table>
 
-PTLUT-Fuse runs at **224.8 FPS at 480p** (13.9 GFLOPs/frame) and **76.5 FPS at 720p** (41.7 GFLOPs/frame). TemCoCo, the next-fastest video method tested, reaches 10.9 and 3.6 FPS, respectively.
+PTLUT-Fuse achieves **20.6×** the throughput of TemCoCo at 480p and **21.2×** at 720p. TemCoCo is the fastest of the four video baselines tested. The temporal slices on the right show the same pixel column across 50 frames. Follow the shopping cart’s horizontal rail from left to right.
 
 <details>
 <summary><strong>Benchmark numbers and measurement protocol</strong></summary>
@@ -38,7 +52,12 @@ The parameter ratio in the figure is approximate (6,750,742 / 27,499 ≈ 245.5).
 
 </details>
 
-## Video comparisons
+## News
+
+- **Dec 2026** · The [paper](https://arxiv.org/abs/2612.18234), [inference code](infer.py), [training code](train.py), and [pretrained weights](weights/PTLUTFuse_54000.pth) are available.
+- **AAAI 2027** · PTLUT-Fuse has been accepted at the AAAI Conference on Artificial Intelligence.
+
+## Video Comparisons
 
 **M3SVD · Pedestrians crossing a plaza** · [▶ MP4](https://github.com/ixilai/PTLUT-Fuse/blob/media/assets/videos/m3svd-accent-8s.mp4)
 
@@ -53,6 +72,8 @@ Red: a dark sleeve passing in front of the railing. Blue: the distant illuminate
 [![VTMOT: full-frame source and fusion comparison with matched red and blue details](assets/previews/vtmot-accent-8s.webp)](https://github.com/ixilai/PTLUT-Fuse/blob/media/assets/videos/vtmot-accent-8s.mp4)
 
 ## Method
+
+PTLUT-Fuse processes one infrared–visible frame pair at a time. A persistent state tells the first lookup table how to fuse the current pair. The second table uses recent changes to make local corrections.
 
 <table><tr>
 <td width="34%" align="center" valign="middle"><a href="assets/figures/graphical-abstract.png"><img src="assets/figures/graphical-abstract.png" width="100%" alt="PTLUT-Fuse graphical abstract"></a></td>
@@ -74,7 +95,7 @@ Infrared–visible video fusion must preserve thermal target responses and visib
 
 </details>
 
-## Quick start
+## Quick Start
 
 Use Python 3.10+ and PyTorch. For GPU inference, install the PyTorch build matching your CUDA setup. The [full checkpoint](weights/PTLUTFuse_54000.pth) is included; the runner loads its EMA weights.
 
@@ -115,7 +136,9 @@ The checks cover strict checkpoint loading, shapes, parameter count, and causal 
 
 ## Citation
 
-If you find PTLUT-Fuse useful for your research, please consider citing our paper:
+If you use PTLUT-Fuse in your research, please cite our [paper](https://arxiv.org/abs/2612.18234).
+
+[View PDF](https://arxiv.org/pdf/2612.18234) &nbsp;·&nbsp; [Get BibTeX](https://arxiv.org/bibtex/2612.18234)
 
 ```bibtex
 @misc{li2026ptlutfusepersistentstateconditionedlookup,
@@ -128,3 +151,5 @@ If you find PTLUT-Fuse useful for your research, please consider citing our pape
   url={https://arxiv.org/abs/2612.18234},
 }
 ```
+
+<p align="right"><a href="#ptlut-fuse">↑ Back to top</a></p>
